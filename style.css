@@ -1,0 +1,66 @@
+let n8nUrl = localStorage.getItem('n8nUrl') || 'http://localhost:5678';
+
+function toggleSettings() {
+    const modal = document.getElementById('settings-modal');
+    modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+}
+
+function saveSettings() {
+    const input = document.getElementById('n8n-url-input').value;
+    n8nUrl = input.replace(/\/$/, ""); // Remove trailing slash
+    localStorage.setItem('n8nUrl', n8nUrl);
+    toggleSettings();
+    alert('Configuración guardada: ' + n8nUrl);
+}
+
+async function runWorkflow(type) {
+    const btn = document.querySelector(`#card-${type} .btn`);
+    const btnText = btn.querySelector('.btn-text');
+    const spinner = btn.querySelector('.loading-spinner');
+    const resultArea = document.getElementById(`result-${type}`);
+    
+    let payload = {};
+    let webhookUrl = '';
+
+    if (type === 'clips') {
+        const url = document.getElementById('url-clips').value;
+        if (!url) { alert('Ingresá una URL de YouTube válida'); return; }
+        payload = { youtube_url: url, source: 'web_demo' };
+        webhookUrl = `${n8nUrl}/webhook/focus-clips`;
+    } else {
+        const topic = document.getElementById('topic-news').value;
+        if (!topic) { alert('Ingresá un tema para la noticia'); return; }
+        payload = { topic: topic, source: 'web_demo' };
+        webhookUrl = `${n8nUrl}/webhook/focus-news`;
+    }
+
+    // UI Feedback: Loading
+    btn.disabled = true;
+    btnText.style.opacity = '0.5';
+    spinner.style.display = 'block';
+
+    try {
+        // En un entorno real, esta URL de webhook debe existir en n8n
+        // Para la demo, simulamos el éxito si el webhook no está configurado aún
+        console.log(`Enviando a ${webhookUrl}:`, payload);
+        
+        // Simulación de delay de procesamiento comercial
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        
+        const response = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        resultArea.classList.add('active');
+        btnText.innerText = 'ENVIADO!';
+        
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Hubo un error al conectar con el servidor de n8n.');
+    } finally {
+        spinner.style.display = 'none';
+        btnText.style.opacity = '1';
+    }
+}

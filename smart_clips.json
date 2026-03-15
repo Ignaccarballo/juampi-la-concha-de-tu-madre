@@ -1,0 +1,35 @@
+# 🤖 Pablo AI: Automated Content Ecosystem
+
+Este es el repositorio con los entregables para el proyecto de **Pablo AI (Focus Gaming News)**. Contiene la terminal de control (Landing Page) y los flujos de automatización de n8n.
+
+## 📁 Estructura del Proyecto
+
+- `/landing_demo`: Terminal web interactiva para disparar flujos desde el navegador.
+- `smart_clips.json`: Workflow de n8n para extraer clips virales de YouTube (Smart Clips).
+- `news_shorts.json`: Workflow de n8n para crear shorts de noticias automáticos (News Shorts).
+- `INFORME_TECNICO.md`: Documentación detallada de la arquitectura y funcionamiento.
+
+## 🚀 Cómo empezar
+
+### 1. Configuración de n8n
+1. Importa los archivos `.json` en tu instancia de n8n (recomienda n8n local o privado).
+2. Configura las credenciales necesarias:
+   - OpenAI (para GPT-4o y Whisper)
+   - Google Drive (para subir los videos finales)
+   - YouTube Data API (opcional, para ingesta directa)
+3. Asegúrate de tener instalado `ffmpeg` y `yt-dlp` en el entorno donde corre n8n.
+
+### 2. Configuración de la Landing
+1. Abre `/landing_demo/index.html` en un navegador.
+2. Haz clic en el engranaje (Configuración) y pon la URL de tu instancia de n8n (ej: `http://localhost:5678`).
+3. ¡Listo! Ya puedes enviar temas o URLs para procesar.
+
+## 🛠️ Tecnologías utilizadas
+- **n8n** (Orquestación)
+- **OpenAI GPT-4o** (Inteligencia Editorial)
+- **Whisper** (Transcripción)
+- **FFmpeg** (Procesamiento de Video Local)
+- **Google Drive** (Delivery de archivos)
+
+---
+**Desarrollado por Agencia Eva x Pablo AI**

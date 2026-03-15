@@ -1,0 +1,61 @@
+# 📄 Informe de Proyecto: Automatización de Clips Inteligentes (YouTube Smart Clips)
+
+## Resumen Ejecutivo
+Se ha desarrollado e implementado exitosamente un sistema automatizado end-to-end utilizando **n8n** para transformar entrevistas largas de YouTube en clips virales de formato corto (Shorts/Reels/TikTok). El sistema integra inteligencia artificial avanzada (OpenAI GPT-4o) para la selección editorial de contenido y herramientas de procesamiento de video de alto rendimiento (FFmpeg) para la edición técnica, logrando un flujo de trabajo 100% automatizado y altamente eficiente en costos.
+
+---
+
+## 🏗️ Arquitectura de la Solución
+
+El sistema se basa en una arquitectura de micro-servicios orquestada por n8n, ejecutándose localmente para maximizar el rendimiento y minimizar los costos de transferencia de datos.
+
+### Componentes Clave:
+1.  **Orquestador:** n8n (Self-hosted).
+2.  **Ingesta:** `yt-dlp` para descarga directa de audio/video en alta calidad.
+3.  **Inteligencia Artificial:**
+    *   **Transcripción:** OpenAI Whisper (Modelo `whisper-1`) con timestamps a nivel de segmento.
+    *   **Selección Editorial:** GPT-4o analizando el transcript completo para identificar "hooks" virales, redactar títulos y copies para redes sociales.
+    *   **Traducción:** GPT-4o para generar subtítulos precisos en Español y Portugués (BR).
+4.  **Procesamiento de Video:** `FFmpeg` ejecutándose nativamente para:
+    *   Corte preciso de clips (sin recodificación innecesaria).
+    *   Reframing automático de 16:9 a 9:16 (Vertical).
+    *   Generación y "quemado" (hard-subbing) de subtítulos con estilo personalizado.
+23: 5.  **Almacenamiento:** Integración con **Google Drive** para volcado automático de clips en la nube.
+
+---
+
+## 💡 Mejoras sobre la Propuesta Original
+
+Durante el desarrollo, optimizamos la estrategia técnica para ofrecer una solución más robusta y económica que la planteada inicialmente.
+
+| Característica | Propuesta Original (Cliente) | Solución Implementada (Final) | Beneficio |
+| :--- | :--- | :--- | :--- |
+| **Transcripción** | DumplingAI (API Externa) | **Híbrido (Whisper + DumplingAI ready)** | Mayor flexibilidad. Whisper ofrece excelente calidad/precio hoy, y el sistema está listo para cambiar a DumplingAI con un solo click. |
+| **Edición / Subtítulos** | SaaS de Edición (Creatomate/etc.) | **FFmpeg Nativo (Local)** | **Costo $0 ricorrente.** Al procesar el video localmente, eliminamos la necesidad de suscripciones mensuales caras de APIs de edición de video. |
+| **Traducción** | No especificado / Manual | **Automática con GPT-4o** | El sistema entrega clips listos para 3 mercados (EN, ES, PT-BR) sin intervención humana. |
+| **Almacenamiento** | Cloud? | **Google Drive + Local** | Flexibilidad total. Los archivos se procesan localmente pero se suben automáticamente a la nube para acceso remoto. |
+
+---
+
+## 📊 Flujo de Trabajo Detallado
+
+1.  **Input:** URL de YouTube.
+2.  **Descarga:** Se extrae el audio de alta calidad.
+3.  **Transcripción:** Whisper convierte el audio a texto con marcas de tiempo.
+4.  **Análisis (El "Cerebro"):** GPT-4o lee la entrevista y selecciona los 3-5 mejores momentos basados en criterios de viralidad (hooks fuertes, controversia, valor educativo).
+5.  **Descarga de Video:** Se descarga el video fuente en 1080p.
+6.  **Corte y Reframing:** Se cortan los segmentos seleccionados y se convierten a vertical.
+7.  **Subtitulado Multi-idioma:**
+    *   Se generan subtítulos SRT exactos.
+    *   Se traducen a Español y Portugués manteniendo los tiempos.
+    *   Se "queman" en el video con estilo profesional (fuente Arial, borde, sombra).
+8.  **Entrega:** Los archivos finales quedan disponibles en la carpeta de salida.
+
+## ✅ Estado del Proyecto
+
+*   **Instalación:** Completada y verificada.
+*   **Pruebas:** Exitosas con videos de referencia (Cryptobanco, BGaming, EvenBet).
+*   **Calidad:** Clips generados en 1080p vertical con subtítulos sincronizados.
+
+---
+**Focus Gaming News Tech Dept.**
